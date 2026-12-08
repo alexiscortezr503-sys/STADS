@@ -459,6 +459,7 @@ tr:hover td{background:rgba(255,90,31,0.04);}
       <div class="room-toggle" id="roomToggle">
         <div class="rt active" data-room="scrim">12 Equipos (Scrim)</div>
         <div class="rt" data-room="liga">15 Equipos (Sala de Liga)</div>
+        <div class="rt" data-room="pro" id="roomProBtn" style="display:none;">25 Equipos (Profesional)</div>
       </div>
       <div class="form-grid">
         <div class="field"><label>Jornada</label><select id="mJornada"></select></div>
@@ -623,6 +624,12 @@ async function saveData(){
 function applyTitleContext(){
   const cfg = GAME_CONFIGS[data.activeTitle];
   document.querySelectorAll('.ts-btn').forEach(b=>b.classList.toggle('active', b.dataset.title===data.activeTitle));
+  const isBS = data.activeTitle==='bloodstrike';
+  document.getElementById('roomProBtn').style.display = isBS ? '' : 'none';
+  if(!isBS && currentRoom==='pro'){
+    currentRoom = 'scrim';
+    document.querySelectorAll('#roomToggle .rt').forEach(b=>b.classList.toggle('active', b.dataset.room==='scrim'));
+  }
   document.getElementById('hudTop').classList.toggle('ctx-bs', data.activeTitle==='bloodstrike');
   document.getElementById('bodyRoot').classList.toggle('ctx-bs', data.activeTitle==='bloodstrike');
   document.getElementById('mLabel').innerHTML = cfg.maps.map(m=>`<option>${m}</option>`).join('');
@@ -863,7 +870,7 @@ function winLabel(){
 
 function renderPlacementOptions(){
   const sel = document.getElementById('mPlacement');
-  const max = currentRoom === 'liga' ? 15 : 12;
+  const max = currentRoom === 'pro' ? 25 : (currentRoom === 'liga' ? 15 : 12);
   const win = winLabel();
   let opts = '';
   for(let i=1;i<=max;i++){
@@ -1022,7 +1029,7 @@ function renderGamesHistory(){
           <span class="game-tag map">${g.map}</span>
           <span class="game-tag">${jname}</span>
           ${g.scrimLabel ? `<span class="game-tag">${g.scrimLabel}</span>` : ''}
-          <span class="game-tag">${g.roomType==='liga' ? '15 Equipos' : '12 Equipos'}</span>
+          <span class="game-tag">${g.roomType==='pro' ? '25 Equipos' : (g.roomType==='liga' ? '15 Equipos' : '12 Equipos')}</span>
           <span class="placement-tag">${g.placement}</span>
         </div>
         <div style="display:flex;gap:6px;">
