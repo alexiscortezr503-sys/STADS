@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>CGC ESPORT — Panel de Estadísticas</title>
+<title>Panel de Estadísticas</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap');
 
@@ -393,11 +393,7 @@ tr:hover td{background:rgba(255,90,31,0.04);}
 
   <div class="hud-top" id="hudTop">
     <div>
-      <div class="brand-eyebrow">// panel de estadísticas</div>
-      <div class="brand-name">
-        <input id="squadNameInput" value="CGC ESPORT" spellcheck="false">
-      </div>
-      <input id="tournamentInput" class="tournament-sub" value="Chiapas Gaming Cup" spellcheck="false">
+      <div class="brand-name">Panel de Estadísticas</div>
     </div>
     <div class="zone-tag">STATUS: <b>EN VIVO</b><br>REGISTRO DE PARTIDAS · KILLS · DAÑO · KDA</div>
   </div>
@@ -535,8 +531,6 @@ function emptyTitleData(){
 }
 
 let data = {
-  squadName: "CGC ESPORT",
-  tournamentName: "Chiapas Gaming Cup",
   activeTitle: 'freefire',
   titles: { freefire: emptyTitleData(), bloodstrike: emptyTitleData() }
 };
@@ -608,8 +602,6 @@ async function loadData(){
     }
   }catch(e){ /* no data yet */ }
   migrateLegacyData();
-  document.getElementById('squadNameInput').value = data.squadName || "CGC ESPORT";
-  document.getElementById('tournamentInput').value = data.tournamentName || "Chiapas Gaming Cup";
   applyTitleContext();
   renderAll();
   saveData();
@@ -626,15 +618,6 @@ async function saveData(){
     console.error('Error guardando datos', e);
   }
 }
-
-document.getElementById('squadNameInput').addEventListener('change', (e)=>{
-  data.squadName = e.target.value || "CGC ESPORT";
-  saveData();
-});
-document.getElementById('tournamentInput').addEventListener('change', (e)=>{
-  data.tournamentName = e.target.value || "Chiapas Gaming Cup";
-  saveData();
-});
 
 /* ===== GAME SWITCHER ===== */
 function applyTitleContext(){
